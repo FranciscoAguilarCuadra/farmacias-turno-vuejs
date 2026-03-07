@@ -2,7 +2,6 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import BuscadorComuna from '../BuscadorComuna.vue'
-import BuscadorFarmacias from '../BuscadorFarmacia.vue'
 import FarmaciaCard from '../FarmaciaCard.vue'
 
 const todasFarmacias = ref([])
@@ -84,12 +83,6 @@ onMounted(() => {
     </div>
 
     <div v-if="farmaciasPorComuna.length > 0">
-      <BuscadorFarmacias v-model="filtroFarmacias" />
-
-      <div v-if="farmaciasFiltradas.length === 0">
-        <p>No se encontraron farmacias con ese nombre</p>
-      </div>
-
       <div class="farmacias-container">
         <FarmaciaCard
           v-for="f in farmaciasFiltradas"
@@ -99,6 +92,7 @@ onMounted(() => {
           :telefono="f.local_telefono"
           :horarioIni="f.funcionamiento_hora_apertura"
           :horarioFin="f.funcionamiento_hora_cierre"
+          :nombreComuna="f.comuna_nombre"
         />
       </div>
     </div>

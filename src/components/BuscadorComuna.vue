@@ -28,6 +28,7 @@ const buscar = () => {
   display: flex;
   gap: 10px;
   margin-bottom: 20px;
+  width: 350px;
 }
 
 input {

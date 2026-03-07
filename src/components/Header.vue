@@ -5,7 +5,7 @@
       <div>
         <router-link to="/">Inicio</router-link>
         <router-link to="/login">Login</router-link>
-        <a href="#">Registro</a>
+        <router-link to="/registro">Registro</router-link>
       </div>
     </nav>
     

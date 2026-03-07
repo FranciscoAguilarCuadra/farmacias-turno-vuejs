@@ -1,14 +1,29 @@
 <script setup>
 import { ref } from 'vue'
+import { useRouter } from 'vue-router'
 
-const email = ref("")
-const password = ref("")
+const router = useRouter()
+
+const email = ref('')
+const password = ref('')
+const error = ref('')
+
+// 👇 Usuario de prueba
+const usuarioDemo = {
+  email: 'admin@test.com',
+  password: '123456'
+}
 
 const login = () => {
-  console.log("Email:", email.value)
-  console.log("Password:", password.value)
-
-  
+  if (
+    email.value === usuarioDemo.email &&
+    password.value === usuarioDemo.password
+  ) {
+    localStorage.setItem('auth', 'true')
+    router.push('/')
+  } else {
+    error.value = 'Credenciales incorrectas'
+  }
 }
 </script>
 
@@ -30,7 +45,7 @@ const login = () => {
         v-model="password"
         required
       />
-
+<span>¿No tienes cuenta?, ¡Registrate aquí!</span>
       <button type="submit">Ingresar</button>
     </form>
   </div>
